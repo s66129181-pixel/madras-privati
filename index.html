@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدرس خصوصي بكالوريا</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap');
+    :root { --bg-color: #f8f1e3; }
+    body {
+      font-family: 'Noto Sans Arabic', sans-serif;
+      background: var(--bg-color);
+      margin: 0; padding: 0; min-height: 100vh;
+      transition: background 0.4s;
+    }
+    .sticky-bar {
+      position: sticky; top: 0; background: #006400; color: white;
+      text-align: center; padding: 14px; font-size: 16px; font-weight: 600;
+      z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .container { max-width: 1280px; margin: 20px auto; padding: 20px; }
+    .welcome { text-align: center; margin-bottom: 30px; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,100,0,0.1); }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+    .tool-card {
+      background: white;
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(0,100,0,0.1);
+      transition: transform 0.3s;
+    }
+    .tool-card:hover { transform: translateY(-8px); }
+    .tool-card i { font-size: 52px; margin-bottom: 14px; }
+    .section-title { color: #006400; text-align: center; margin: 40px 0 20px; font-size: 28px; }
+    .btn {
+      display: inline-block;
+      margin: 6px 4px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 14.5px;
+      width: 100%;
+    }
+    .btn-gemini { background: #006400; color: white; }
+    .btn-download { background: #E8B923; color: #000; }
+    .btn-notebook { background: #8E24AA; color: white; }
+  </style>
+</head>
+<body>
+
+  <div class="sticky-bar">
+    📌 مرحباً في مدرس خصوصي بكالوريا • غرفة المذاكرة مفتوحة • أغلق التبويب بعد الانتهاء وارجع إلى هنا
+  </div>
+
+  <div class="container">
+
+    <div class="welcome" id="welcome-section">
+      <h1 id="greeting">مرحباً في مدرس خصوصي بكالوريا 👋</h1>
+      <p id="last-visit">آخر زيارة: <span id="last-date"></span></p>
+    </div>
+
+    <!-- مواد البكالوريا -->
+    <h2 class="section-title">📚 مواد البكالوريا</h2>
+    <div class="tools-grid">
+
+      <div class="tool-card">
+        <i>📖</i><h3>اللغة العربية</h3>
+        <a href="#" onclick="openGeminiForSubject('اللغة العربية')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('اللغة العربية')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+
+      <div class="tool-card">
+        <i>🇬🇧</i><h3>اللغة الإنجليزية</h3>
+        <a href="#" onclick="openGeminiForSubject('اللغة الإنجليزية')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('اللغة الإنجليزية')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+
+      <div class="tool-card">
+        <i>📐</i><h3>الرياضيات</h3>
+        <a href="#" onclick="openGeminiForSubject('الرياضيات')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('الرياضيات')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+
+      <div class="tool-card">
+        <i>⚡</i><h3>الفيزياء</h3>
+        <a href="#" onclick="openGeminiForSubject('الفيزياء')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('الفيزياء')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+
+      <div class="tool-card">
+        <i>🧪</i><h3>الكيمياء</h3>
+        <a href="#" onclick="openGeminiForSubject('الكيمياء')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('الكيمياء')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+
+      <div class="tool-card">
+        <i>🧬</i><h3>الأحياء</h3>
+        <a href="#" onclick="openGeminiForSubject('الأحياء')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('الأحياء')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+
+      <div class="tool-card">
+        <i>🌍</i><h3>الجيولوجيا</h3>
+        <a href="#" onclick="openGeminiForSubject('الجيولوجيا')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('الجيولوجيا')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+
+      <div class="tool-card">
+        <i>🏛️</i><h3>التاريخ</h3>
+        <a href="#" onclick="openGeminiForSubject('التاريخ')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('التاريخ')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+
+      <div class="tool-card">
+        <i>🗺️</i><h3>الجغرافيا</h3>
+        <a href="#" onclick="openGeminiForSubject('الجغرافيا')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('الجغرافيا')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+
+      <div class="tool-card">
+        <i>🤔</i><h3>الفلسفة والمنطق</h3>
+        <a href="#" onclick="openGeminiForSubject('الفلسفة والمنطق')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('الفلسفة والمنطق')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+
+      <div class="tool-card">
+        <i>🕌</i><h3>التربية الدينية</h3>
+        <a href="#" onclick="openGeminiForSubject('التربية الدينية')" class="btn btn-gemini">المدرس الخصوصي</a>
+        <a href="#" onclick="openMinistryBook('التربية الدينية')" class="btn btn-download">📥 تحميل الكتاب الرسمي</a>
+        <a href="#" onclick="openNotebookLM()" class="btn btn-notebook">📤 رفع كتابك لتقوم بدراستها</a>
+      </div>
+    </div>
+
+    <!-- أدوات إضافية -->
+    <h2 class="section-title">🛠️ أدوات مساعدة</h2>
+    <div class="tools-grid">
+      <div class="tool-card" onclick="startPomodoro()"><i>🍅</i><h3>بومودورو متقدم</h3></div>
+      <div class="tool-card" onclick="openTodoList()"><i>✅</i><h3>قائمة المهام</h3></div>
+      <div class="tool-card" onclick="openEisenhower()"><i>📊</i><h3>مصفوفة أيزنهاور</h3></div>
+      <div class="tool-card" onclick="openTimeBlock()"><i>🗓️</i><h3>مخطط اليوم</h3></div>
+      <div class="tool-card" onclick="openTool('https://www.desmos.com/calculator','Desmos')"><i>📈</i><h3>Desmos</h3></div>
+      <div class="tool-card" onclick="openTool('https://www.geogebra.org/','GeoGebra')"><i>📐</i><h3>GeoGebra</h3></div>
+      <div class="tool-card" onclick="openTool('https://ar.khanacademy.org/','Khan Academy')"><i>🎥</i><h3>Khan Academy</h3></div>
+      <div class="tool-card" onclick="openTool('https://phet.colorado.edu/ar/','PhET')"><i>🔬</i><h3>PhET Simulations</h3></div>
+      <div class="tool-card" onclick="openTool('https://www.wolframalpha.com/','Wolfram Alpha')"><i>🔢</i><h3>Wolfram Alpha</h3></div>
+      <div class="tool-card" onclick="openTool('https://quizlet.com/search?query=بكالوريا&type=all','Quizlet')"><i>🃏</i><h3>Quizlet</h3></div>
+      <div class="tool-card" onclick="drinkCoffee()"><i>☕</i><h3>فنجان قهوة</h3></div>
+    </div>
+
+    <div class="customization" style="margin-top:40px;background:white;padding:20px;border-radius:18px;box-shadow:0 8px 25px rgba(0,100,0,0.1);">
+      <h3>🎨 تخصيص غرفتك</h3>
+      <button onclick="changeColor('#f8f1e3')" style="background:#f8f1e3;width:60px;height:60px;border-radius:50%;border:2px solid #006400;margin:5px;"></button>
+      <button onclick="changeColor('#e3f0f8')" style="background:#e3f0f8;width:60px;height:60px;border-radius:50%;border:2px solid #006400;margin:5px;"></button>
+      <button onclick="changeColor('#f0e8d8')" style="background:#f0e8d8;width:60px;height:60px;border-radius:50%;border:2px solid #006400;margin:5px;"></button>
+      <button onclick="changeColor('#e8f0e3')" style="background:#e8f0e3;width:60px;height:60px;border-radius:50%;border:2px solid #006400;margin:5px;"></button>
+    </div>
+
+    <div class="motivation" id="motivation-area" style="margin-top:30px;text-align:center;font-size:18px;color:#006400;font-weight:600;">
+      جلسات المذاكرة اليوم: <strong id="session-count">0</strong> جلسة 🔥
+    </div>
+  </div>
+
+  <script>
+    let studentName = localStorage.getItem('studentName') || prompt("مرحباً! ما اسمك يا بطل؟");
+    if (!localStorage.getItem('studentName')) localStorage.setItem('studentName', studentName);
+    document.getElementById('greeting').innerHTML = `مرحباً ${studentName} 👋<br>في مدرس خصوصي بكالوريا`;
+
+    const lastVisit = localStorage.getItem('lastVisit') || new Date().toLocaleDateString('ar-EG');
+    document.getElementById('last-date').textContent = lastVisit;
+    localStorage.setItem('lastVisit', new Date().toLocaleDateString('ar-EG'));
+
+    let sessions = parseInt(localStorage.getItem('sessions')) || 0;
+    document.getElementById('session-count').textContent = sessions;
+
+    function incrementSession() {
+      sessions++;
+      localStorage.setItem('sessions', sessions);
+      document.getElementById('session-count').textContent = sessions;
+    }
+
+    function openGeminiForSubject(subject) {
+      if (confirm(`هل تريد فتح المدرس الخصوصي لمادة ${subject}؟`)) {
+        window.open('https://gemini.google.com/app', '_blank');
+        incrementSession();
+      }
+    }
+
+    function openMinistryBook(subject) {
+      if (confirm(`📥 هل تريد تحميل كتاب ${subject} الرسمي من وزارة التربية والتعليم؟`)) {
+        window.open('https://ellibrary.moe.gov.eg/books/', '_blank');
+        incrementSession();
+      }
+    }
+
+    function openNotebookLM() {
+      if (confirm(`📤 هل تريد رفع كتابك على NotebookLM لتقوم بدراستها بالكامل؟`)) {
+        window.open('https://notebooklm.google.com/', '_blank');
+        incrementSession();
+      }
+    }
+
+    function openTool(url, name) {
+      if (confirm(`هل تريد فتح ${name}؟`)) {
+        window.open(url, '_blank');
+        incrementSession();
+      }
+    }
+
+    function changeColor(color) {
+      document.documentElement.style.setProperty('--bg-color', color);
+      localStorage.setItem('roomColor', color);
+    }
+  </script>
+</body>
+</html>
